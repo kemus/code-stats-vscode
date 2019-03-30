@@ -2,13 +2,14 @@
   "name": "code-stats-vscode",
   "displayName": "Code::Stats",
   "description": "Code::Stats package for Visual Studio Code",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "license": "MIT",
   "publisher": "riussi",
   "contributors": [
     "Valentin Ivanov (https://github.com/scout119)",
     "Paul Ryan (https://github.com/sharpred)",
-    "Mikko Ahlroth (https://github.com/Nicd)"
+    "Mikko Ahlroth (https://github.com/Nicd)",
+    "Julien Stébenne <julien.stebenne@gmail.com> (https://github.com/thebird956)"
   ],
   "icon": "logo.png",
   "repository": {
@@ -64,7 +65,7 @@
     "growl": "^1.10.5",
     "mocha": "^5.2.0",
     "typescript": "^2.9.2",
-    "vscode": "^1.1.22"
+    "vscode": "^1.1.33"
   },
   "dependencies": {
     "axios": "0.18.0",
