@@ -2,6 +2,13 @@
 
 All notable changes to the "code-stats-vscode" extension will be documented in this file.
 
+## [1.0.14] - 2019-03-30
+
+### Changed
+
+Replaced deprecated 'vscode.previewHtml' command to the webview API.
+Updated the VSCode NPM package to latest.
+
 ## [1.0.13] - 2018-11-28
 
 ### Changed
