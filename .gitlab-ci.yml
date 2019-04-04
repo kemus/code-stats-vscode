@@ -1,9 +1,9 @@
 image: node:10-alpine
 
 stages:
-  #  - build
+  - build
   - test
-#  - package
+  - package
 
 code_quality:
   stage: test
@@ -23,23 +23,23 @@ code_quality:
   artifacts:
     reports:
       codequality: gl-code-quality-report.json
-#transpile:
-#  stage: build
-#  before_script:
-#    - npm install -g vsce
-#    - npm install -g typescript
-#    - npm install
-#  script:
-#    - tsc -p ./
-#package:
-#  stage: package
-#  cache:
-#    paths:
-#      - node_modules/
-#    policy: pull
-#  script:
-#    - vsce package
-#  artifacts:
-#    paths:
-#      - code-stats-vscode-*.vsix
+transpile:
+  stage: build
+  before_script:
+    - npm install -g vsce
+    - npm install -g typescript
+    - npm install
+  script:
+    - tsc -p ./
+package:
+  stage: package
+  cache:
+    paths:
+      - node_modules/
+    policy: pull
+  script:
+    - vsce package
+  artifacts:
+    paths:
+      - code-stats-vscode-*.vsix
 
