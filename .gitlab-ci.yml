@@ -1,11 +1,10 @@
 image: node:10-alpine
 
 stages:
-  - build
   - package
 
-transpile:
-  stage: build
+package:
+  stage: package
   before_script:
     - npm install -g vsce
     - npm install -g typescript
@@ -13,14 +12,6 @@ transpile:
   cache:
     paths:
       - node_modules/
-  script:
-    - tsc -p ./
-package:
-  stage: package
-  cache:
-    paths:
-      - node_modules/
-    policy: pull
   script:
     - vsce package
   artifacts:
