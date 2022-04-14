@@ -129,7 +129,7 @@ export class XpCounter {
     } else {
       show = false;
     }
-    this.updateStatusBar(show, `${this.pulse.getXP(document.languageId)}`);
+    this.updateStatusBar(show, `${this.pulse.getTotalXP()}`);
 
     // each change resets the timeout so we only send updates when there is a 10s delay in updates to the document
     if (this.updateTimeout !== null) {
@@ -143,7 +143,7 @@ export class XpCounter {
         promise.then(() => {
           this.updateStatusBar(
             show,
-            `${this.pulse.getXP(document.languageId)}`
+            `${this.pulse.getTotalXP()}`
           );
         });
       }
