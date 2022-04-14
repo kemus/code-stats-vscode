@@ -27,6 +27,17 @@ export class Pulse {
     return this.xps;
   }
 
+  public getTotalXP(): number {
+    let res: IteratorResult<number, any>;
+    const xps = this.getXPs.values();
+    let total = 0;
+    do {
+      res = xps.next();
+      if (res.value) total += res.value;
+    } while (!res.done)
+    return total;
+  }
+
   public reset(): void {
     this.xps = new Map<string, number>();
   }
