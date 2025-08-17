@@ -24,7 +24,7 @@ export class CodeStatsAPI {
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
-    return path.join(dir, "offlineQueue.json");
+    return path.join(dir, "code-stats-offlineQueue.json");
   }
 
   private loadQueue(): Array<ApiJSON> {
