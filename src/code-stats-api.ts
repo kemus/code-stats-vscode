@@ -71,12 +71,28 @@ export class CodeStatsAPI {
     for (const payload of queue) {
       try {
         await this.axios.post("my/pulses", JSON.stringify(payload));
-        // 10s pause to avoid stressing the server
-        await this.delay(10000);
-      } catch (err) {
-        console.log("Failed to send queued pulse, keeping it:", err);
-        remaining.push(payload);
+
+      } catch (err: any) {
+        const status = err?.response?.status;
+
+        if (status && status >= 400 && status < 500) {
+          // client error, don't retry
+          console.log(
+            `Dropping queued pulse (status ${status}):`,
+            JSON.stringify(payload)
+          );
+        } else {
+          // network/5xx error, retry later
+          console.log(
+            `Failed to send queued pulse (status: ${status ?? "network"}), keeping it`
+          );
+          remaining.push(payload);
+        }
       }
+
+      // 10s pause to avoid stressing the server
+      await this.delay(10000);
+
     }
     this.saveQueue(remaining);
   }
@@ -100,14 +116,25 @@ export class CodeStatsAPI {
         pulse.reset();
         this.flushQueue(); // attempt any queued pulses
       })
-      .catch((err) => {
-        console.log("Failed to send update, appending to queue:", err);
-        const queue = this.loadQueue();
-        queue.push(data);
-        this.saveQueue(queue);
-        pulse.reset(); // reset pulse so we don't double-count stored data
+      .catch((err: any) => {
+        const status = err?.response?.status;
+
+        if (status && status >= 400 && status < 500) {
+          console.log(
+            `Dropping invalid pulse (status ${status}):`,
+            JSON.stringify(data)
+          );
+          pulse.reset();
+        } else {
+          console.log("Failed to send update, appending to queue:", err);
+          const queue = this.loadQueue();
+          queue.push(data);
+          this.saveQueue(queue);
+          pulse.reset(); // reset pulse so we don't double-count stored data
+        }
       });
   }
+
 
   public getProfile(): axios.AxiosPromise {
     if (!this.axios) return null;
