@@ -58,6 +58,10 @@ export class CodeStatsAPI {
     });
   }
 
+  private async delay(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
   private async flushQueue(): Promise<void> {
     if (!this.axios) return;
     let queue = this.loadQueue();
@@ -67,6 +71,8 @@ export class CodeStatsAPI {
     for (const payload of queue) {
       try {
         await this.axios.post("my/pulses", JSON.stringify(payload));
+        // 10s pause to avoid stressing the server
+        await this.delay(10000);
       } catch (err) {
         console.log("Failed to send queued pulse, keeping it:", err);
         remaining.push(payload);
