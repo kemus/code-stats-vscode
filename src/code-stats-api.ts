@@ -10,7 +10,7 @@ export class CodeStatsAPI {
   private UPDATE_URL: string = "https://codestats.net/api/";
   private axios: axios.AxiosInstance = null;
   private context: any; // VS Code ExtensionContext
-  private flushing: bool = false;
+  private flushing: boolean = false;
 
   constructor(apiKey: string, apiURL: string, userName: string, context?: any) {
     this.context = context || { globalStorageUri: { fsPath: "." } };
@@ -75,7 +75,7 @@ export class CodeStatsAPI {
       try {
         await this.axios.post("my/pulses", JSON.stringify(payload));
 
-      } catch (err: any) {
+      } catch (err) {
         const status = err?.response?.status;
 
         if (status && status >= 400 && status < 500) {
@@ -101,7 +101,7 @@ export class CodeStatsAPI {
     this.flushing = false; // unlock
   }
 
-  public sendUpdate(pulse: Pulse): axios.AxiosPromise {
+  public sendUpdate(pulse: Pulse): Promise<void> {
     if (!this.axios) return null;
 
     const data = new ApiJSON(new Date());
@@ -114,13 +114,13 @@ export class CodeStatsAPI {
     const json: string = JSON.stringify(data);
     console.log(`JSON: ${json}`);
 
-    return this.axios
+    return this.axios 
       .post("my/pulses", json)
       .then(() => {
         pulse.reset();
         this.flushQueue(); // attempt any queued pulses
       })
-      .catch((err: any) => {
+      .catch((err) => {
         const status = err?.response?.status;
 
         if (status && status >= 400 && status < 500) {
