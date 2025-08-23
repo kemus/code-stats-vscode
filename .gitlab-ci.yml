@@ -1,4 +1,4 @@
-image: node:16-alpine
+image: node:20-alpine
 
 stages:
   - package
@@ -6,15 +6,15 @@ stages:
 package:
   stage: package
   before_script:
-    - npm install -g vsce
-    - npm install -g typescript
-    - npm install
+    # Install maintained VS Code extension packaging tool
+    - npm install -g @vscode/vsce typescript
+    # Install project dependencies
+    - npm ci
   cache:
     paths:
       - node_modules/
   script:
-    - vsce package
+    - npx vsce package
   artifacts:
     paths:
       - code-stats-vscode-*.vsix
-
