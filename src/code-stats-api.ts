@@ -10,6 +10,7 @@ export class CodeStatsAPI {
   private UPDATE_URL: string = "https://codestats.net/api/";
   private axios: axios.AxiosInstance = null;
   private context: any; // VS Code ExtensionContext
+  private flushing: bool = false;
 
   constructor(apiKey: string, apiURL: string, userName: string, context?: any) {
     this.context = context || { globalStorageUri: { fsPath: "." } };
@@ -64,6 +65,8 @@ export class CodeStatsAPI {
 
   private async flushQueue(): Promise<void> {
     if (!this.axios) return;
+    if (this.flushing) return; // don't allow overlapping calls to flushQueue, or we risk duplicating pulses
+    this.flushing = true; // lock
     let queue = this.loadQueue();
     if (!queue.length) return;
 
@@ -95,6 +98,7 @@ export class CodeStatsAPI {
 
     }
     this.saveQueue(remaining);
+    this.flushing = false; // unlock
   }
 
   public sendUpdate(pulse: Pulse): axios.AxiosPromise {
